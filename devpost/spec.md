@@ -6,6 +6,8 @@ status: approved
 # Shift Shock — Technical Spec
 
 > Approval note: approved provisionally by the learner's relay assistant under the learner's instruction to proceed; product answers marked [AI-provisional] await the learner's confirmation.
+>
+> Confirmation (2026-10-27, after submission): the learner reviewed the [AI-provisional] answers in this document and kept them all as written. The marks stay to show which answers the relay assistant drafted.
 
 All technical decisions here are [AI-provisional], made by the relay assistant, and the learner will confirm them. None of them was chosen by the learner.
 

@@ -6,6 +6,8 @@ status: approved
 # Shift Shock
 
 > Approval note: approved provisionally by the learner's relay assistant under the learner's instruction to proceed; product answers marked [AI-provisional] await the learner's confirmation.
+>
+> Confirmation (2026-10-27, after submission): the learner reviewed the [AI-provisional] answers in this document and kept them all as written. The marks stay to show which answers the relay assistant drafted.
 
 A same-day shift fixer: when a helper at a small volunteer event calls in absent, it finds the smallest reshuffle that keeps every post covered and explains every move. [AI-provisional]
 

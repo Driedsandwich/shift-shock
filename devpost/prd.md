@@ -6,6 +6,8 @@ status: approved
 # Shift Shock — Product Requirements
 
 > Approval note: approved provisionally by the learner's relay assistant under the learner's instruction to proceed; product answers marked [AI-provisional] await the learner's confirmation.
+>
+> Confirmation (2026-10-27, after submission): the learner reviewed the [AI-provisional] answers in this document and kept them all as written. The marks stay to show which answers the relay assistant drafted.
 
 Shift Shock helps the volunteer coordinator of a small event find the smallest, explained fix when a helper is absent on the day. [AI-provisional]
 Source: `scope.md > The Unique Kernel`, `scope.md > Who It's For`. All requirements below are [AI-provisional] unless marked otherwise.
