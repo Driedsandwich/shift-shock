@@ -7,7 +7,7 @@ Shift Shock is a same-day shift fixer. When a helper at a small volunteer event 
 - Live demo: https://driedsandwich.github.io/shift-shock/
 - Locally: download the repository and open `index.html` in a modern desktop browser. No install, no build step.
 - Tests: open `tests.html` in the browser. It prints "ALL PASS" when the checks succeed.
-- Demo video: [VIDEO URL]
+- Demo video: https://youtu.be/skwT2I_C6ZE
 
 ## What it does
 
