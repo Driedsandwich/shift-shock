@@ -17,7 +17,7 @@ Shift Shock is a same-day shift fixer. When a helper at a small volunteer event 
 - If a post cannot be covered, an alert panel names the post, gives the reason, and shows the best partial plan.
 - The preset is designed to show both cases: one absence that is fixed with 2 moves, and the absence of the only First aid helper, which is reported as "cannot be covered".
 - Add helpers, tick skills and set posts (up to 10 helpers; duplicate names are refused). Reset returns to the starting roster.
-- Export the new roster as CSV, as a PNG image of the board, or copy it as text.
+- Export the new roster as CSV, as a PNG image of the roster text, or copy it as text.
 
 ## How it works
 
@@ -32,7 +32,7 @@ The engine tries every assignment of present helpers to posts (at most 10 helper
 
 ## Limits
 
-- One time slot and one person per post. A larger event would need a smarter method than exhaustive search.
+- One time slot, and each person covers one post. The preset needs one person per post; **Post needs** changes that to 0–10 for each post. A larger event would need a smarter method than exhaustive search.
 - Cut from the proof of concept: multi-slot schedules, messaging helpers, accounts and saving to a server, preference or fairness scoring, and real staff data (the preset uses made-up names).
 - Nothing is saved between visits. Reloading returns to the preset; CSV, PNG and text export are the only way to keep a roster. Nothing leaves the browser.
 
