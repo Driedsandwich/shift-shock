@@ -121,6 +121,43 @@
     }
     return true;
   });
+  assert('A helper already at Reception also counts as available for a two-person post', () => {
+    const { posts, helpers } = C.preset();
+    helpers.find(h => h.id === 'haru').absent = false;
+    posts.find(p => p.name === 'Reception').required = 2;
+    const r = C.solve(posts, helpers);
+    return r.complete && r.assignment.haru === 'Reception' && r.assignment.ken === 'Reception' &&
+      r.naive === 'Moving Ken to Reception would empty Guide.';
+  });
+
+  assert('One departure explains only one replacement at an already short post', () => {
+    const { posts, helpers } = C.preset();
+    posts.find(p => p.name === 'Guide').required = 2;
+    helpers.push(helper('Zara', ['Guide']));
+    const r = C.solve(posts, helpers);
+    return r.complete && r.moves[1].reason === "Guide was left short by Ken's move" &&
+      r.moves[2].reason === 'Guide was short-staffed; Zara can do Guide';
+  });
+  assert('Two departures from the same post each explain a replacement', () => {
+    const ps = [{ name: 'Stage', required: 2 }, { name: 'Kitchen', required: 2 }];
+    const hs = [helper('Ren', ['Stage', 'Kitchen'], 'Stage'), helper('Sora', ['Stage', 'Kitchen'], 'Stage'),
+      helper('Tina', ['Stage']), helper('Zara', ['Stage'])];
+    const r = C.solve(ps, hs);
+    return r.complete && r.moves[2].reason === "Stage was left short by Ren's move" &&
+      r.moves[3].reason === "Stage was left short by Sora's move";
+  });
+
+  assert('An unrelated Reception shortage does not explain a gap in Kitchen', () => {
+    const { posts, helpers } = C.preset();
+    posts.find(p => p.name === 'Kitchen').required = 3;
+    const kitchenReason = r => r.uncovered.find(u => u.post === 'Kitchen').reason;
+    const original = kitchenReason(C.solve(posts, helpers));
+    posts.find(p => p.name === 'Reception').required = 3;
+    const r = C.solve(posts, helpers);
+    return r.uncovered.length === 2 && kitchenReason(r) === original &&
+      original.includes('Stage + Kitchen + First aid need 5 people, but only 4 available');
+  });
+
   assert('Ten versatile helpers across six posts remain deterministic', () => {
     const ps = posts('Reception', 'Guide', 'Stage', 'Kitchen', 'First aid', 'Cleanup');
     const hs = Array.from({ length: 10 }, (_, i) => helper('Person ' + i, ps.map(p => p.name)));
