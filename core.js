@@ -46,20 +46,22 @@
     const groups = [];
     for (let mask = 1; mask < 1 << posts.length; mask++) {
       const group = posts.filter((p, i) => mask & (1 << i));
-      if (!group.includes(post)) continue;
       const need = group.reduce((n, p) => n + p.required, 0);
       const people = active.filter(h => group.some(p => h.skills.includes(p.name)));
-      if (people.length < need) groups.push({ group, need, people });
+      if (people.length < need) groups.push({ group, need, people, deficit: need - people.length });
     }
     groups.sort((a, b) => a.group.length - b.group.length);
-    const g = groups[0];
+    // A shortage just as large without this post does not explain its gap.
+    const g = groups.find(candidate => candidate.group.includes(post) &&
+      !groups.some(other => !other.group.includes(post) && other.deficit >= candidate.deficit &&
+        other.group.every(p => candidate.group.includes(p))));
     if (g) return prefix + `${g.group.map(p => p.name).join(' + ')} need ${g.need} ${g.need === 1 ? 'person' : 'people'}, but only ${g.people.length} available (${g.people.map(h => h.name).join(', ')}) can cover these posts. One person can cover only one post.`;
     return prefix + 'available skills overlap with other required posts.';
   }
   function explainMoves(posts, helpers, assignment) {
     const live = Object.fromEntries(helpers.filter(h => !h.absent).map(h => [h.id, h.current]));
     const pending = helpers.filter(h => !h.absent && h.current !== assignment[h.id]).sort(byName);
-    const leftBy = {};
+    const leftBy = Object.fromEntries(posts.map(p => [p.name, []]));
     const moves = [];
     while (pending.length) {
       const counts = coverage(posts, helpers, live);
@@ -70,12 +72,12 @@
       const destination = counts.find(p => p.name === to);
       let reason;
       if (to === FLOATING) reason = 'required posts are covered; available as backup';
-      else if (leftBy[to]) reason = `${to} was left ${destination.required > 1 ? 'short' : 'empty'} by ${leftBy[to]}'s move`;
+      else if (leftBy[to].length) reason = `${to} was left ${destination.required > 1 ? 'short' : 'empty'} by ${leftBy[to].shift()}'s move`;
       else if (destination.missing) reason = `${to} was ${destination.count ? 'short-staffed' : 'empty'}; ${h.name} can do ${to}`;
       else reason = `${h.name} can do ${to}; coordinated reassignment`;
       live[h.id] = to;
       const oldPost = coverage(posts, helpers, live).find(p => p.name === h.current);
-      if (oldPost && oldPost.missing) leftBy[h.current] = h.name;
+      if (oldPost && oldPost.missing) leftBy[h.current].push(h.name);
       moves.push({ id: h.id, name: h.name, from: h.current, to, reason, text: `${h.name}: ${h.current} -> ${to} (${reason})` });
     }
     return moves;
@@ -120,7 +122,10 @@
       if (candidates.length === 1) {
         const h = candidates[0];
         const source = initial.find(p => p.name === h.current);
-        if (source && source.count <= source.required && source.required > 0) naive = `Moving the only available ${hole.name}-capable person, ${h.name}, would ${source.count === 1 ? 'empty' : 'leave a gap at'} ${source.name}.`;
+        if (source && source.count <= source.required && source.required > 0) {
+          const move = hole.count ? `${h.name} to ${hole.name}` : `the only available ${hole.name}-capable person, ${h.name},`;
+          naive = `Moving ${move} would ${source.count === 1 ? 'empty' : 'leave a gap at'} ${source.name}.`;
+        }
       }
       if (!naive) naive = covered < required ? 'No one-change fix can cover every post: the staffing shortage remains even in the best plan.' : `No one-change fix covers every post. The smallest complete fix changes ${best.changes} helpers.`;
     }
